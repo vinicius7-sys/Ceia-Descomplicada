@@ -24,7 +24,7 @@ Abra `js/config.js`. Cada linha tem um comentário dizendo o que faz. Todos os p
 | Link do checkout | `CHECKOUT_URL` |
 | Preço riscado, preço de hoje, parcelas | `PRECO_CHEIO`, `PRECO_PROMO`, `PARCELAS`, `VALOR_PARCELA` |
 | Valor de cada livro e do bônus | `VALOR_LIVRO`, `VALOR_BONUS` |
-| Fim da oferta | `DATA_LIMITE` (formato `2026-12-23T23:59:00-03:00`) |
+| Fim da oferta | `DATA_LIMITE` (formato `2026-12-23T23:59:59-03:00`) |
 | Meta Pixel | `PIXEL_ID` (só o número) |
 | Vídeo de vendas | `VSL_URL` (link do YouTube) |
 | Depoimentos | `TESTIMONIALS` (precisa de 3 ou mais, só reais) |
@@ -32,7 +32,7 @@ Abra `js/config.js`. Cada linha tem um comentário dizendo o que faz. Todos os p
 
 Dois pontos que o config não alcança, porque robôs de busca e o WhatsApp não rodam JavaScript: a `meta description` e as tags `og:` no topo do `index.html` também citam o preço, e a imagem `assets/og-image.jpg` mostra o preço. Se mudar o preço, atualize também esses três.
 
-Quando a oferta acaba (`DATA_LIMITE`), somem sozinhos o "Especial de Natal" da faixa e o "válida até 23/12". O preço continua o do config: ajuste-o se a oferta mudar.
+A faixa vermelha do topo fica presa no alto da tela e conta o tempo até `DATA_LIMITE` ("Faltam 6 dias, 4h e 12min"), atualizando sozinha a cada minuto. O horário é sempre o de Brasília, seja qual for o fuso do aparelho de quem visita. No último dia, a parte dos dias some. Quando a oferta acaba, somem sozinhos a faixa inteira e o "válida até 23/12". O preço continua o do config: ajuste-o se a oferta mudar.
 
 ### Meta Pixel
 Coloque o número em `PIXEL_ID`. A partir daí:
@@ -96,7 +96,7 @@ e abra http://localhost:5510
 
 ## Publicar
 
-Antes da primeira publicação: no topo do `index.html`, procure `DEPLOY STEP` e troque `https://www.ceiadescomplicada.com.br` pelo endereço real nas 4 linhas indicadas.
+O site está na Vercel em `https://ceiadescomplicada-coral.vercel.app`, ligado ao repositório do GitHub: cada envio para a branch `main` atualiza o site sozinho. Se passar a usar um domínio próprio, procure `ENDEREÇO DO SITE` no topo do `index.html` e troque o endereço nas 4 linhas indicadas (elas montam a prévia do link no WhatsApp e no Facebook).
 
 - **Netlify:** app.netlify.com → Add new site → Deploy manually → arraste a pasta `ceia-descomplicada`.
 - **Cloudflare Pages:** dash.cloudflare.com → Workers & Pages → Create → Pages → Upload assets → arraste a pasta.

@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#1F3358">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<!-- DEPLOY STEP: troque https://www.ceiadescomplicada.com.br pelo endereço real do site nas 4 linhas abaixo -->
-<link rel="canonical" href="https://www.ceiadescomplicada.com.br/">
-<meta property="og:url" content="https://www.ceiadescomplicada.com.br/">
-<meta property="og:image" content="https://www.ceiadescomplicada.com.br/assets/og-image.jpg">
-<meta name="twitter:image" content="https://www.ceiadescomplicada.com.br/assets/og-image.jpg">
+<!-- ENDEREÇO DO SITE: se passar a usar um domínio próprio, troque https://ceiadescomplicada-coral.vercel.app pelo novo endereço nas 4 linhas abaixo -->
+<link rel="canonical" href="https://ceiadescomplicada-coral.vercel.app/">
+<meta property="og:url" content="https://ceiadescomplicada-coral.vercel.app/">
+<meta property="og:image" content="https://ceiadescomplicada-coral.vercel.app/assets/og-image.jpg">
+<meta name="twitter:image" content="https://ceiadescomplicada-coral.vercel.app/assets/og-image.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ceia Descomplicada">
@@ -60,9 +60,9 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
 </svg>
 
-<!-- 1. TOPO: barra de oferta -->
-<div class="faixa" role="region" aria-label="Oferta de Natal">
-  <p class="faixa__texto"><span class="js-prazo">Especial de Natal: </span>de <s data-preco="cheio">R$ 99,80</s> por <strong data-preco="promo">R$ 19,90</strong> · Acesso imediato · Garantia de 7 dias</p>
+<!-- 1. TOPO: faixa fixa com a contagem até o fim da oferta (o JS completa o tempo que falta e esconde a faixa quando a oferta acaba) -->
+<div class="faixa" role="region" aria-label="Prazo da oferta" data-faixa>
+  <p class="faixa__texto"><span class="faixa__frase"><span aria-hidden="true">⏳</span> A oferta de <strong data-preco="promo">R$ 19,90</strong> acaba em <strong data-prazo-data>23/12</strong>.</span> <span class="faixa__falta" data-falta></span></p>
 </div>
 
 <header class="hero escuro" id="topo">

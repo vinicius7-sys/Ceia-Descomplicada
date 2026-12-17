@@ -18,8 +18,9 @@ window.CEIA_CONFIG = {
   VALOR_BONUS: 9.90,       // valor do bônus
 
   // Fim da oferta de Natal (horário de Brasília, -03:00).
-  // Depois desse horário somem o "Especial de Natal" da faixa e os textos "válida até".
-  DATA_LIMITE: '2026-12-23T23:59:00-03:00',
+  // A faixa do topo conta o tempo até aqui. Depois desse horário somem a faixa
+  // e os textos "válida até".
+  DATA_LIMITE: '2026-12-23T23:59:59-03:00',
 
   // Meta Pixel. Deixe vazio para não carregar nada.
   // Preenchido, ele só carrega depois que a visitante clicar em "Aceitar" no aviso de cookies.

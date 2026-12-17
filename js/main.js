@@ -66,31 +66,48 @@
     if (bt) bt.focus({ preventScroll: true }); // quem navega pelo teclado já cai no botão de compra
   }
 
-  /* ---------- Prazo da oferta (o contador visível foi retirado; se voltar a pôr
-     elementos [data-cd="d|h|m|s"] no HTML, eles voltam a contar sozinhos) ---------- */
+  /* ---------- Prazo da oferta: contagem na faixa do topo ----------
+     DATA_LIMITE traz o fuso de Brasília (-03:00), então o fim é o mesmo instante
+     para qualquer visitante, seja qual for o fuso do aparelho. A contagem muda
+     na virada de cada minuto; quando a oferta acaba, a faixa some. */
   var limite = Date.parse(CFG.DATA_LIMITE);
-  var cd = {};
-  $$('[data-cd]').forEach(function (el) { cd[el.getAttribute('data-cd')] = el; });
-  var dois = function (n) { return (n < 10 ? '0' : '') + n; };
-  var ultimo = {};
-  function escreve(chave, valor) {
-    if (ultimo[chave] === valor || !cd[chave]) return;
-    ultimo[chave] = valor; cd[chave].textContent = valor;
+  var faixa = $('[data-faixa]');
+  var faltaEl = $('[data-falta]');
+  var ultimoTexto = '';
+  var timerPrazo;
+  if (!isNaN(limite)) {
+    try {
+      var diaMes = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }).format(limite);
+      $$('[data-prazo-data]').forEach(function (el) { el.textContent = diaMes; });
+    } catch (e) {}
   }
-  function encerra() { doc.classList.add('oferta-encerrada'); }
+  function textoFalta(ms) {
+    var min = Math.max(1, Math.floor(ms / 60000));
+    var d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+    return (d ? d + (d === 1 ? ' dia, ' : ' dias, ') : '') + h + 'h e ' + m + 'min';
+  }
+  function encerra() {
+    doc.classList.add('oferta-encerrada');
+    if (faixa) faixa.hidden = true;
+  }
   function tique() {
+    clearTimeout(timerPrazo);
     var falta = limite - Date.now();
-    if (!(falta > 0)) { encerra(); return false; }
-    var s = Math.floor(falta / 1000);
-    escreve('d', dois(Math.floor(s / 86400)));
-    escreve('h', dois(Math.floor(s % 86400 / 3600)));
-    escreve('m', dois(Math.floor(s % 3600 / 60)));
-    escreve('s', dois(s % 60));
-    return true;
+    if (!(falta > 0)) { encerra(); return; }
+    var t = textoFalta(falta);
+    if (faltaEl && t !== ultimoTexto) {
+      ultimoTexto = t;
+      var forte = document.createElement('strong');
+      forte.textContent = t;
+      faltaEl.replaceChildren('Faltam ', forte, '.');
+    }
+    timerPrazo = setTimeout(tique, (falta % 60000 || 60000) + 50); // logo depois da virada do minuto
   }
   if (isNaN(limite)) { encerra(); }
-  else if (tique()) {
-    var timer = setInterval(function () { if (!tique()) clearInterval(timer); }, cd.s ? 1000 : 30000);
+  else {
+    tique();
+    // Abas em segundo plano atrasam os timers: ao voltar, recalcula na hora
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tique(); });
   }
 
   /* ---------- Placeholders de imagem: só no modo dev ---------- */
