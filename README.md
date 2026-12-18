@@ -38,7 +38,8 @@ A faixa vermelha do topo fica presa no alto da tela e conta o tempo até `DATA_L
 Coloque o número em `PIXEL_ID`. A partir daí:
 - aparece o aviso de cookies (Aceitar / Recusar);
 - o Pixel só carrega depois do "Aceitar";
-- eventos: `PageView` ao carregar, `ViewContent` ao rolar 25% da página, `InitiateCheckout` ao clicar em qualquer botão de compra.
+- eventos da página: só `PageView` ao carregar e `ViewContent` ao rolar 25% da página.
+- `InitiateCheckout` e `Purchase` ficam com a Cakto, que manda os dois no checkout pelo navegador e pelo servidor. Não dispare esses eventos na página, senão eles contam em dobro.
 
 Com `PIXEL_ID` vazio, nada é carregado e o aviso de cookies não aparece (não há cookie para pedir licença). Para mostrar o aviso sempre, use `BANNER_COOKIES: 'sempre'`.
 

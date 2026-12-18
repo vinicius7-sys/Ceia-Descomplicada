@@ -496,15 +496,8 @@
     aos25();
   }
 
-  $$('a[data-cta]').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      if (!window.fbq || a.getAttribute('href').charAt(0) === '#') return;
-      window.fbq('track', 'InitiateCheckout', { value: CFG.PRECO_PROMO, currency: 'BRL' });
-      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) return;
-      ev.preventDefault();
-      setTimeout(function () { location.href = a.href; }, 300); // dá tempo do evento sair
-    });
-  });
+  /* InitiateCheckout e Purchase NÃO são disparados aqui: a Cakto já manda os dois
+     no checkout (pelo navegador e pelo servidor). Mandar também daqui contaria em dobro. */
 
   function ajustaCookieH() {
     var h = banner && !banner.hidden ? banner.offsetHeight + 24 : 0;

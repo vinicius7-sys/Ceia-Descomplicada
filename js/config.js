@@ -24,7 +24,7 @@ window.CEIA_CONFIG = {
 
   // Meta Pixel. Deixe vazio para não carregar nada.
   // Preenchido, ele só carrega depois que a visitante clicar em "Aceitar" no aviso de cookies.
-  PIXEL_ID: '',
+  PIXEL_ID: '1013088781859604',
 
   // Vídeo de vendas (YouTube). Vazio = a seção de vídeo não aparece.
   // Exemplos aceitos: https://www.youtube.com/watch?v=XXXX ou https://youtu.be/XXXX
