@@ -31,7 +31,7 @@ window.CEIA_CONFIG = {
   VSL_URL: '',
 
   // E-mail de contato (aparece no rodapé e nas páginas legais).
-  EMAIL_CONTATO: 'contato@ceiadescomplicada.com.br',
+  EMAIL_CONTATO: 'ceiadescomplicada@gmail.com',
 
   // Depoimentos REAIS. A seção só aparece com 3 ou mais.
   // Formato: { nome: 'Ana', cidade: 'Recife, PE', texto: '...', foto: 'assets/img/depo-ana.webp' }

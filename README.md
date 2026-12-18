@@ -6,9 +6,9 @@ Site estático (HTML, CSS e JavaScript puro, sem frameworks). Funciona em Netlif
 
 ```
 index.html                    página de vendas
-politica-de-privacidade.html  texto-modelo, revise antes de publicar
-termos-de-uso.html            texto-modelo, revise antes de publicar
-contato.html                  texto-modelo, revise antes de publicar
+politica-de-privacidade.html  política de privacidade (LGPD)
+termos-de-uso.html            termos de uso e garantia de 7 dias
+contato.html                  página de contato
 css/style.css                 todo o visual (cores em :root no topo)
 js/config.js                  TUDO o que você muda no dia a dia
 js/main.js                    comportamento (não precisa mexer)
